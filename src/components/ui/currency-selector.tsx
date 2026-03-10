@@ -16,7 +16,7 @@ export function CurrencySelector() {
 
   return (
     <Select value={currency} onValueChange={(v) => setCurrency(v as typeof currency)}>
-      <SelectTrigger className="w-[120px] min-h-[44px] border-0 bg-transparent shadow-none focus:ring-0 dark:text-slate-100" aria-label="Moneda">
+      <SelectTrigger className="w-[90px] lg:w-[110px] min-h-[44px] border-0 bg-transparent shadow-none focus:ring-0 dark:text-slate-100" aria-label="Moneda">
         <DollarSign className="h-4 w-4 shrink-0" aria-hidden />
         <SelectValue />
       </SelectTrigger>
