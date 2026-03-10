@@ -34,7 +34,7 @@ export function CtaSection() {
               </div>
               <h3 className="mt-4 font-semibold">{t(action.titleKey)}</h3>
               <p className="mt-1 text-sm text-slate-400">{t(action.descKey)}</p>
-              <Button variant="outline" className="mt-4 border-slate-600 text-white hover:bg-slate-700">
+              <Button variant="outline" className="mt-4 border-slate-500 bg-slate-800/90 text-white hover:border-slate-400 hover:bg-slate-700 dark:border-slate-500 dark:bg-slate-800/90 dark:text-white dark:hover:bg-slate-700">
                 {t(action.titleKey)}
               </Button>
             </Link>

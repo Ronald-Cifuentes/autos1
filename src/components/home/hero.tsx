@@ -61,10 +61,10 @@ export function Hero() {
           </p>
         </div>
 
-        <form onSubmit={handleSearch} className="mt-10 rounded-xl bg-white dark:bg-slate-900 p-4 shadow-xl md:p-6">
+        <form onSubmit={handleSearch} className="mt-10 rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-slate-900 md:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="brand" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="brand" className="mb-1 block text-sm font-medium text-slate-800 dark:text-slate-300">
                 {t('home.brand')}
               </label>
               <Select value={brand} onValueChange={setBrand}>
@@ -81,7 +81,7 @@ export function Hero() {
               </Select>
             </div>
             <div>
-              <label htmlFor="model" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="model" className="mb-1 block text-sm font-medium text-slate-800 dark:text-slate-300">
                 {t('home.model')}
               </label>
               <Input
@@ -92,7 +92,7 @@ export function Hero() {
               />
             </div>
             <div>
-              <label htmlFor="price" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="price" className="mb-1 block text-sm font-medium text-slate-800 dark:text-slate-300">
                 {t('home.priceRange')}
               </label>
               <Select value={priceRange} onValueChange={setPriceRange}>
@@ -109,7 +109,7 @@ export function Hero() {
               </Select>
             </div>
             <div>
-              <label htmlFor="monthly" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+              <label htmlFor="monthly" className="mb-1 block text-sm font-medium text-slate-800 dark:text-slate-300">
                 {t('home.maxMonthly')}
               </label>
               <Input
@@ -121,7 +121,7 @@ export function Hero() {
               />
             </div>
           </div>
-          <Button type="submit" size="lg" className="mt-4 w-full md:w-auto">
+          <Button type="submit" size="lg" className="mt-4 w-full md:w-auto bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200">
             <Search className="h-4 w-4" aria-hidden />
             {t('home.searchVehicles')}
           </Button>

@@ -65,7 +65,7 @@ export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCa
             <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatPrice(vehicle.price)}</span>
             <span className="text-sm text-slate-500 dark:text-slate-400">{t('catalog.from')} {formatPrice(monthlyEstimate)}/mes</span>
           </div>
-          <span className="mt-3 flex h-11 w-full items-center justify-center rounded-lg bg-slate-900 dark:bg-slate-100 font-medium text-white dark:text-slate-900">
+          <span className="mt-3 flex h-11 w-full items-center justify-center rounded-lg border border-slate-800 bg-slate-900 font-medium text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-900">
             {t('catalog.viewDetail')}
           </span>
         </CardContent>
