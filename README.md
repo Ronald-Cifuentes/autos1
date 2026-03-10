@@ -38,6 +38,24 @@ Configura las variables en `.env.local`:
 2. Ejecuta el esquema en el SQL Editor: `supabase/schema.sql`
 3. (Opcional) Ejecuta los seeds: `supabase/seed.sql`
 
+## Configurar autenticación (login)
+
+Para que el login funcione, necesitas configurar Supabase:
+
+1. Crea un proyecto en [Supabase](https://supabase.com)
+2. Ve a **Project Settings** → **API** y copia:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **anon public** (clave pública) → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3. Crea el archivo `.env.local` en la raíz del proyecto:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+   ```
+4. Reinicia el servidor de desarrollo (`npm run dev`)
+5. Crea un usuario en **Authentication** → **Users** → **Add user** (email + contraseña)
+
+Sin estas variables, la página de login mostrará un mensaje indicando que la autenticación no está configurada.
+
 ## Desarrollo
 
 ```bash
