@@ -8,8 +8,8 @@ export default function AdminLayout({
 }) {
   return (
     <div className="min-h-screen bg-slate-100 dark:bg-slate-950">
-      <aside className="fixed left-0 top-0 z-40 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-        <div className="flex h-16 items-center gap-2 border-b border-slate-200 px-4">
+      <aside className="fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div className="flex h-14 items-center gap-2 border-b border-slate-200 px-4">
           <Car className="h-6 w-6" />
           <span className="font-semibold">Admin</span>
         </div>
@@ -42,7 +42,7 @@ export default function AdminLayout({
           </Link>
         </nav>
       </aside>
-      <main className="pl-64">
+      <main className="min-h-[calc(100vh-4rem)] pl-64">
         <div className="p-8">{children}</div>
       </main>
     </div>

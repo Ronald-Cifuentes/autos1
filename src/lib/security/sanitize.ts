@@ -22,14 +22,3 @@ export function sanitizeString(input: unknown): string {
 export function sanitizeForDisplay(input: unknown): string {
   return sanitizeString(input).slice(0, 10000);
 }
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^[\d\s\-\+\(\)]{8,20}$/;
-
-export function isValidEmail(email: string): boolean {
-  return EMAIL_REGEX.test(sanitizeString(email));
-}
-
-export function isValidPhone(phone: string): boolean {
-  return PHONE_REGEX.test(sanitizeString(phone));
-}

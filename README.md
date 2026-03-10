@@ -35,8 +35,8 @@ Configura las variables en `.env.local`:
 ## Base de datos
 
 1. Crea un proyecto en [Supabase](https://supabase.com)
-2. Ejecuta el esquema en el SQL Editor: `supabase/schema.sql`
-3. (Opcional) Ejecuta los seeds: `supabase/seed.sql`
+2. Ejecuta las migraciones: `supabase link --project-ref <tu-ref>` y `supabase db push`
+3. Ver `SUPABASE_SETUP.md` para más detalles
 
 ## Configurar autenticación (login)
 
@@ -105,8 +105,6 @@ src/
 ## Requisitos innegociables
 
 - **Mobile First**: Breakpoints min-width, touch targets 44px, navegación móvil
-- **Clean Architecture**: Domain, Application, Infrastructure, Presentation
-- **SOLID**: Interfaces, inyección de dependencias, responsabilidad única
 - **Seguridad**: Headers (CSP, HSTS), sanitización, rate limiting
 - **Light/Dark mode**: next-themes, toggle en header
 - **Language selector**: i18n con Español/English, persistencia en cookie

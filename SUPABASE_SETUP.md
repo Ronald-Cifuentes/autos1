@@ -4,14 +4,15 @@ Si ves **"Could not find the table 'public.vehicles' in the schema cache"**:
 
 ## Paso 1: Crear las tablas
 
-**Opción A – Script (recomendado):**
+**Opción A – Migraciones (recomendado):**
 
-1. Añade a `.env` una de estas variables:
-   - `DATABASE_URL` – Supabase Dashboard → Project Settings → Database → Connection string (URI)
-   - `SUPABASE_ACCESS_TOKEN` – Supabase Dashboard → Account → Access Tokens (crear PAT)
-2. Ejecuta: `npm run db:setup`
+```bash
+supabase login
+supabase link --project-ref uxgjvnpiirjgmnfdiftu
+supabase db push
+```
 
-**Opción B – Manual:**
+**Opción B – Manual (si no puedes usar la CLI):**
 
 1. Abre el [SQL Editor de tu proyecto](https://supabase.com/dashboard/project/uxgjvnpiirjgmnfdiftu/sql/new)
 2. Copia **todo** el contenido de `supabase/setup-vehicles.sql`

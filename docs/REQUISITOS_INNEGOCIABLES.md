@@ -7,26 +7,16 @@
 - **Navegación móvil**: Menú hamburguesa, CTAs sticky en ficha de vehículo
 - **Container**: Padding 1rem en móvil, max-width progresivo en breakpoints
 
-## ✅ Clean Architecture
+## ✅ Arquitectura de datos
 
-- **Domain**: `src/domain/` - Entidades (IVehicle) e interfaces de repositorio
-- **Application**: `src/application/services/` - Casos de uso (VehicleService)
-- **Infrastructure**: `src/infrastructure/repositories/` - Implementaciones (VehicleMockRepository)
-- **Presentation**: `src/components/`, `src/app/` - UI
-- **Container**: `src/infrastructure/container.ts` - Inyección de dependencias
-
-## ✅ Principios SOLID
-
-- **S**ingle Responsibility: Cada módulo una responsabilidad (sanitize, rate-limit, repository)
-- **O**pen/Closed: Componentes extensibles por props/variants
-- **L**iskov Substitution: IVehicleRepository implementable por Mock o Supabase
-- **I**nterface Segregation: IVehicle con campos mínimos necesarios
-- **D**ependency Inversion: VehicleService depende de IVehicleRepository, no de implementación concreta
+- **vehicle-source.ts**: Capa única de datos - Supabase primero, fallback a mock cuando DB vacía
+- **lib/supabase/vehicles.ts**: Queries directas a Supabase
+- **lib/data/vehicles.ts**: Datos mock para desarrollo sin DB
 
 ## ✅ Seguridad avanzada
 
 - **Headers**: X-Frame-Options, X-Content-Type-Options, CSP, HSTS, Referrer-Policy
-- **Sanitización**: `src/lib/security/sanitize.ts` - escape HTML, validación email/teléfono
+- **Sanitización**: `src/lib/security/sanitize.ts` - escape HTML para display
 - **Rate limiting**: API analytics - 60 req/min por IP
 - **Validación**: Zod en formularios, sanitización en API
 

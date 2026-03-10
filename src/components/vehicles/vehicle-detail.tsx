@@ -37,9 +37,10 @@ const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56912345678'
 
 interface VehicleDetailProps {
   vehicle: Vehicle;
+  similarVehicles?: Vehicle[];
 }
 
-export function VehicleDetail({ vehicle }: VehicleDetailProps) {
+export function VehicleDetail({ vehicle, similarVehicles = [] }: VehicleDetailProps) {
   const { t } = useI18n();
   const { formatPrice } = useCurrency();
   const { addItem } = useCart();

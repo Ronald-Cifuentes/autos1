@@ -3,6 +3,7 @@ import { getVehicles } from '@/lib/data/vehicle-source';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { DeleteVehicleButton } from '@/components/admin/delete-vehicle-button';
 
 export default async function AdminVehiclesPage() {
   const vehicles = await getVehicles();
@@ -39,9 +40,12 @@ export default async function AdminVehiclesPage() {
                   </Badge>
                 </td>
                 <td className="px-4 py-3">
-                  <Link href={`/admin/vehiculos/${v.id}`} className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
-                    Editar
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    <Link href={`/admin/vehiculos/${v.id}`} className="text-sm text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+                      Editar
+                    </Link>
+                    <DeleteVehicleButton vehicleId={v.id} vehicleName={`${v.brand} ${v.model}`} />
+                  </div>
                 </td>
               </tr>
             ))}
