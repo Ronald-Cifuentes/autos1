@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
+import { useVehicleBySlug } from '@/hooks/use-vehicles';
 import { trackEvent } from '@/lib/analytics';
 
 const LOCATIONS = [
@@ -40,9 +40,8 @@ type FormData = z.infer<typeof schema>;
 function TestDriveContent() {
   const searchParams = useSearchParams();
   const vehicleSlug = searchParams.get('vehiculo') || '';
+  const { vehicle } = useVehicleBySlug(vehicleSlug || null);
   const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const vehicle = vehicleSlug ? MOCK_VEHICLES.find((v) => v.slug === vehicleSlug) : null;
 
   const form = useForm<FormData>({
     resolver: zodResolver(schema),

@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { MOCK_VEHICLES, MOCK_BRANDS } from '@/lib/data/vehicles';
+import { useVehicles } from '@/hooks/use-vehicles';
 import { FUEL_LABELS, TRANSMISSION_LABELS, BODY_LABELS, CONDITION_LABELS } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
@@ -44,29 +44,30 @@ function CatalogContent() {
   const transmision = searchParams.get('transmision') || '';
   const body = searchParams.get('body') || '';
 
-  const filteredVehicles = useMemo(() => {
-    let result = [...MOCK_VEHICLES];
+  const { vehicles: allVehicles, brands: allBrands, isLoading } = useVehicles({
+    brand: marca || undefined,
+    condition: condicion || undefined,
+    fuel: combustible || undefined,
+    transmission: transmision || undefined,
+    body_type: body || undefined,
+    priceMin: precioMin ? Number(precioMin) : undefined,
+    priceMax: precioMax ? Number(precioMax) : undefined,
+    sort: sort === 'relevance' ? undefined : sort,
+  });
 
-    if (marca) result = result.filter((v) => v.brand === marca);
-    if (precioMin) result = result.filter((v) => v.price >= Number(precioMin));
-    if (precioMax) result = result.filter((v) => v.price <= Number(precioMax));
+  const filteredVehicles = useMemo(() => {
+    let result = [...allVehicles];
     if (cuotaMax) {
       const maxMonthly = Number(cuotaMax);
       result = result.filter((v) => v.price / 48 <= maxMonthly);
     }
-    if (condicion) result = result.filter((v) => v.condition === condicion);
-    if (combustible) result = result.filter((v) => v.fuel === combustible);
-    if (transmision) result = result.filter((v) => v.transmission === transmision);
-    if (body) result = result.filter((v) => v.body_type === body);
-
     if (sort === 'price_asc') result.sort((a, b) => a.price - b.price);
     else if (sort === 'price_desc') result.sort((a, b) => b.price - a.price);
     else if (sort === 'year_desc') result.sort((a, b) => b.year - a.year);
     else if (sort === 'mileage_asc')
       result.sort((a, b) => (a.mileage ?? 999999) - (b.mileage ?? 999999));
-
     return result;
-  }, [marca, precioMin, precioMax, cuotaMax, condicion, combustible, transmision, body, sort]);
+  }, [allVehicles, cuotaMax, sort]);
 
   const activeFiltersCount = [marca, precioMin, precioMax, condicion, combustible, transmision, body].filter(Boolean).length;
 
@@ -150,7 +151,7 @@ function CatalogContent() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">Todas</SelectItem>
-                  {MOCK_BRANDS.map((b) => (
+                  {allBrands.map((b) => (
                     <SelectItem key={b} value={b}>
                       {b}
                     </SelectItem>
@@ -227,9 +228,15 @@ function CatalogContent() {
 
         <div className="flex-1 min-w-0">
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
-            {filteredVehicles.length} {t('catalog.results')}
+            {isLoading ? '...' : filteredVehicles.length} {t('catalog.results')}
           </p>
-          {filteredVehicles.length === 0 ? (
+          {isLoading ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[...Array(6)].map((_, i) => (
+                <Skeleton key={i} className="aspect-[4/3] rounded-xl" />
+              ))}
+            </div>
+          ) : filteredVehicles.length === 0 ? (
             <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-12 text-center">
               <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t('catalog.noResults')}</h3>
               <p className="mt-1 text-slate-600 dark:text-slate-400">

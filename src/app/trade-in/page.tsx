@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Card, CardContent } from '@/components/ui/card';
-import { MOCK_BRANDS } from '@/lib/data/vehicles';
+import { useVehicles } from '@/hooks/use-vehicles';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
 
@@ -33,6 +33,7 @@ type FormData = {
 
 export default function TradeInPage() {
   const { t } = useI18n();
+  const { brands } = useVehicles({});
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const schema = z.object({
@@ -108,7 +109,7 @@ export default function TradeInPage() {
                       <SelectValue placeholder={t('common.select')} />
                     </SelectTrigger>
                     <SelectContent>
-                      {MOCK_BRANDS.map((b) => (
+                      {brands.map((b) => (
                         <SelectItem key={b} value={b}>
                           {b}
                         </SelectItem>

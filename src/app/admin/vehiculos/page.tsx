@@ -1,15 +1,18 @@
 import Link from 'next/link';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
+import { getVehicles } from '@/lib/data/vehicle-source';
 import { formatPrice } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 
-export default function AdminVehiclesPage() {
+export default async function AdminVehiclesPage() {
+  const vehicles = await getVehicles();
   return (
     <div>
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Inventario</h1>
-        <Button>Agregar vehículo</Button>
+        <Button asChild>
+          <Link href="/admin/vehiculos/nuevo">Agregar vehículo</Link>
+        </Button>
       </div>
         <div className="mt-6 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <table className="w-full text-left">
@@ -23,7 +26,7 @@ export default function AdminVehiclesPage() {
             </tr>
           </thead>
           <tbody>
-            {MOCK_VEHICLES.map((v) => (
+            {vehicles.map((v) => (
               <tr key={v.id} className="border-b border-slate-100 dark:border-slate-800">
                 <td className="px-4 py-3 text-slate-900 dark:text-slate-100">
                   {v.brand} {v.model} {v.version}

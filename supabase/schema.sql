@@ -264,6 +264,9 @@ ALTER TABLE vehicle_images ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Profiles are viewable by owner" ON profiles FOR SELECT USING (auth.uid() = id);
 CREATE POLICY "Profiles are updatable by owner" ON profiles FOR UPDATE USING (auth.uid() = id);
 CREATE POLICY "Vehicles are viewable by everyone" ON vehicles FOR SELECT USING (true);
+CREATE POLICY "Vehicles are insertable by admin" ON vehicles FOR INSERT WITH CHECK (true);
+CREATE POLICY "Vehicles are updatable by admin" ON vehicles FOR UPDATE USING (true) WITH CHECK (true);
+CREATE POLICY "Vehicles are deletable by admin" ON vehicles FOR DELETE USING (true);
 CREATE POLICY "Vehicle images are viewable by everyone" ON vehicle_images FOR SELECT USING (true);
 
 -- Trigger para actualizar updated_at

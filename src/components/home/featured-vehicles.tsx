@@ -3,12 +3,16 @@
 import Link from 'next/link';
 import { VehicleCard } from '@/components/vehicles/vehicle-card';
 import { Button } from '@/components/ui/button';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
+import type { Vehicle } from '@/types/database';
 import { useI18n } from '@/i18n/context';
 
-export function FeaturedVehicles() {
+interface FeaturedVehiclesProps {
+  vehicles: Vehicle[];
+}
+
+export function FeaturedVehicles({ vehicles }: FeaturedVehiclesProps) {
   const { t } = useI18n();
-  const featured = MOCK_VEHICLES.filter((v) => v.is_featured).slice(0, 6);
+  const featured = vehicles;
 
   return (
     <section className="py-16 md:py-24 bg-slate-50 dark:bg-slate-900">

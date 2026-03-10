@@ -63,3 +63,10 @@ export const CONDITION_LABELS: Record<string, string> = {
   used_certified: 'Usado certificado',
   used: 'Usado',
 };
+
+export const STATUS_LABELS: Record<string, string> = {
+  available: 'Disponible',
+  reserved: 'Reservado',
+  sold: 'Vendido',
+  draft: 'Borrador',
+};

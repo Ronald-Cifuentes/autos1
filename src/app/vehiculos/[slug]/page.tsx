@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { VehicleDetail } from '@/components/vehicles/vehicle-detail';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
+import { getVehicleBySlug, getSimilarVehicles } from '@/lib/data/vehicle-source';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -8,7 +8,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const vehicle = MOCK_VEHICLES.find((v) => v.slug === slug);
+  const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) return { title: 'Vehículo no encontrado' };
   return {
     title: `${vehicle.brand} ${vehicle.model} ${vehicle.year}`,
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function VehiclePage({ params }: PageProps) {
   const { slug } = await params;
-  const vehicle = MOCK_VEHICLES.find((v) => v.slug === slug);
+  const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) notFound();
-  return <VehicleDetail vehicle={vehicle} />;
+  const similarVehicles = await getSimilarVehicles(vehicle, 3);
+  return <VehicleDetail vehicle={vehicle} similarVehicles={similarVehicles} />;
 }

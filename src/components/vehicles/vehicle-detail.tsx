@@ -29,7 +29,6 @@ import {
 import { FinancingSimulator } from '@/components/financing/financing-simulator';
 import { VehicleCard } from '@/components/vehicles/vehicle-card';
 import type { Vehicle } from '@/types/database';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
 import { useCart } from '@/contexts/cart-context';
@@ -52,9 +51,6 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
 
   const currentImage = images[currentImageIndex] || images[0];
   const monthlyEstimate = Math.round(vehicle.price / 48);
-  const similarVehicles = MOCK_VEHICLES.filter(
-    (v) => v.id !== vehicle.id && (v.brand === vehicle.brand || v.body_type === vehicle.body_type)
-  ).slice(0, 3);
 
   const whatsappMessage = `Hola, me interesa el ${vehicle.brand} ${vehicle.model} ${vehicle.year} (${vehicle.slug})`;
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`;

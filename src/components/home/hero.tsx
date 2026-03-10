@@ -12,14 +12,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { MOCK_BRANDS } from '@/lib/data/vehicles';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
 
-export function Hero() {
+interface HeroProps {
+  brands?: string[];
+}
+
+export function Hero({ brands: brandsProp = [] }: HeroProps) {
   const { t } = useI18n();
   const router = useRouter();
   const [brand, setBrand] = useState('');
+  const brands = brandsProp.length > 0 ? brandsProp : ['Toyota', 'Honda', 'Mazda', 'Ford', 'Hyundai', 'Chevrolet', 'Nissan', 'Kia', 'Volkswagen', 'Renault'];
 
   const PRICE_RANGES = [
     { value: '0-15000000', label: t('home.priceRanges.upTo15') },
@@ -72,7 +76,7 @@ export function Hero() {
                   <SelectValue placeholder={t('home.allBrands')} />
                 </SelectTrigger>
                 <SelectContent>
-                  {MOCK_BRANDS.map((b) => (
+                  {brands.map((b) => (
                     <SelectItem key={b} value={b}>
                       {b}
                     </SelectItem>

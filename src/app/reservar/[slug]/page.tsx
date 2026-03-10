@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { MOCK_VEHICLES } from '@/lib/data/vehicles';
+import { useVehicleBySlug } from '@/hooks/use-vehicles';
 import { formatPrice } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
 
@@ -28,7 +28,7 @@ type FormData = z.infer<typeof schema>;
 export default function ReservePage() {
   const params = useParams();
   const slug = params.slug as string;
-  const vehicle = MOCK_VEHICLES.find((v) => v.slug === slug);
+  const { vehicle, isLoading } = useVehicleBySlug(slug);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const signalAmount = vehicle ? Math.round(vehicle.price * SIGNAL_PERCENT) : 0;
@@ -46,6 +46,13 @@ export default function ReservePage() {
     setIsSubmitted(true);
   });
 
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-12 text-center">
+        <p className="text-slate-600 dark:text-slate-400">Cargando...</p>
+      </div>
+    );
+  }
   if (!vehicle) {
     return (
       <div className="container mx-auto px-4 py-12 text-center">
