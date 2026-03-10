@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { useVehicleBySlug } from '@/hooks/use-vehicles';
-import { formatPrice } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 import { trackEvent } from '@/lib/analytics';
 
 const SIGNAL_PERCENT = 0.05; // 5% señal
@@ -28,6 +28,7 @@ type FormData = z.infer<typeof schema>;
 export default function ReservePage() {
   const params = useParams();
   const slug = params.slug as string;
+  const { formatPrice } = useCurrency();
   const { vehicle, isLoading } = useVehicleBySlug(slug);
   const [isSubmitted, setIsSubmitted] = useState(false);
 

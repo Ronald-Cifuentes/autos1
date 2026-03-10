@@ -18,7 +18,6 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
-  formatPrice,
   formatMileage,
   FUEL_LABELS,
   TRANSMISSION_LABELS,
@@ -26,6 +25,7 @@ import {
   BODY_LABELS,
   CONDITION_LABELS,
 } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 import { FinancingSimulator } from '@/components/financing/financing-simulator';
 import { VehicleCard } from '@/components/vehicles/vehicle-card';
 import type { Vehicle } from '@/types/database';
@@ -41,6 +41,7 @@ interface VehicleDetailProps {
 
 export function VehicleDetail({ vehicle }: VehicleDetailProps) {
   const { t } = useI18n();
+  const { formatPrice } = useCurrency();
   const { addItem } = useCart();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);

@@ -6,6 +6,7 @@ import { Menu, X, Car, Phone, ShoppingCart, User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { LanguageSelector } from '@/components/ui/language-selector';
+import { CurrencySelector } from '@/components/ui/currency-selector';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -54,6 +55,7 @@ export function Header() {
 
         <div className="hidden md:flex items-center gap-2">
           <ThemeToggle />
+          <CurrencySelector />
           <LanguageSelector />
           <Button variant="ghost" size="sm" asChild>
             <a href={`tel:+${PHONE_NUMBER}`} aria-label={t('common.call')}>
@@ -119,6 +121,7 @@ export function Header() {
 
         <div className="flex md:hidden items-center gap-2">
           <ThemeToggle />
+          <CurrencySelector />
           <LanguageSelector />
           <Button
             variant="ghost"
@@ -135,6 +138,10 @@ export function Header() {
 
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4">
+          <div className="flex items-center gap-2 py-2">
+            <span className="text-sm text-slate-500 dark:text-slate-400">Moneda:</span>
+            <CurrencySelector />
+          </div>
           <nav className="flex flex-col gap-2" aria-label="Menú móvil">
             {navLinks.map((link) => (
               <Link

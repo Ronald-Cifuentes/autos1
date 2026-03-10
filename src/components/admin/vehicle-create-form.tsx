@@ -24,6 +24,7 @@ import {
   STATUS_LABELS,
   DRIVE_LABELS,
 } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 
 const schema = z.object({
   slug: z.string().min(1, 'Slug requerido'),
@@ -89,6 +90,7 @@ const defaultValues: FormData = {
 
 export function VehicleCreateForm() {
   const router = useRouter();
+  const { currency } = useCurrency();
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const form = useForm<FormData>({
@@ -221,14 +223,14 @@ export function VehicleCreateForm() {
           <h2 className="mb-4 font-semibold text-slate-900 dark:text-slate-100">Precio</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="price">Precio (CLP)</Label>
+              <Label htmlFor="price">Precio ({currency})</Label>
               <Input id="price" type="number" {...form.register('price')} className="mt-1" />
               {form.formState.errors.price && (
                 <p className="mt-1 text-sm text-red-600">{form.formState.errors.price.message}</p>
               )}
             </div>
             <div>
-              <Label htmlFor="original_price">Precio original (CLP)</Label>
+              <Label htmlFor="original_price">Precio original ({currency})</Label>
               <Input id="original_price" type="number" {...form.register('original_price')} className="mt-1" placeholder="Opcional" />
             </div>
           </div>

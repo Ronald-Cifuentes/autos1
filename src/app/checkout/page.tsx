@@ -7,9 +7,10 @@ import { useAuth } from '@/contexts/auth-context';
 import { useCart } from '@/contexts/cart-context';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { formatPrice } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 
 export default function CheckoutPage() {
+  const { formatPrice } = useCurrency();
   const { user } = useAuth();
   const { items, totalAmount, totalItems } = useCart();
   const router = useRouter();

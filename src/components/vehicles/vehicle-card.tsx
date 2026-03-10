@@ -6,7 +6,8 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatPrice, formatMileage, FUEL_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@/lib/utils';
+import { formatMileage, FUEL_LABELS, TRANSMISSION_LABELS, CONDITION_LABELS } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 import type { Vehicle } from '@/types/database';
 import { cn } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
@@ -21,6 +22,7 @@ interface VehicleCardProps {
 
 export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCardProps) {
   const { t } = useI18n();
+  const { formatPrice } = useCurrency();
   const { addItem } = useCart();
   const primaryImage = vehicle.images?.find((i) => i.is_primary) || vehicle.images?.[0];
   const imgUrl = primaryImage?.url || 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800';

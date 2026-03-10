@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import * as Slider from '@radix-ui/react-slider';
-import { formatPrice } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 import { trackEvent } from '@/lib/analytics';
 
 const TASA_ANUAL = 0.129; // 12.9% anual estimado
@@ -20,6 +20,7 @@ interface FinancingSimulatorProps {
 }
 
 export function FinancingSimulator({ vehiclePrice, vehicleSlug }: FinancingSimulatorProps) {
+  const { formatPrice } = useCurrency();
   const [downPayment, setDownPayment] = useState(Math.round(vehiclePrice * 0.2));
   const [term, setTerm] = useState(48);
   const [monthlyPayment, setMonthlyPayment] = useState(0);

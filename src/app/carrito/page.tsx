@@ -10,12 +10,13 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/context';
 import { useAuth } from '@/contexts/auth-context';
 import { useCart } from '@/contexts/cart-context';
-import { formatPrice } from '@/lib/utils';
+import { useCurrency } from '@/contexts/currency-context';
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56912345678';
 
 function CartContent() {
   const { t } = useI18n();
+  const { formatPrice } = useCurrency();
   const { user } = useAuth();
   const { items, removeItem, totalAmount, totalItems, clearCart } = useCart();
   const router = useRouter();

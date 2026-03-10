@@ -5,13 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// Para componentes servidor: usa moneda por defecto (NEXT_PUBLIC_DEFAULT_CURRENCY)
+import { formatPrice as formatPriceCurrency, getDefaultCurrency } from './currency';
 export function formatPrice(price: number): string {
-  return new Intl.NumberFormat('es-CL', {
-    style: 'currency',
-    currency: 'CLP',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(price);
+  return formatPriceCurrency(price, getDefaultCurrency());
 }
 
 export function formatMileage(mileage: number): string {
