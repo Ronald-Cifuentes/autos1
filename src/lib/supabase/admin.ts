@@ -16,5 +16,7 @@ export function createAdminClient(): SupabaseClient {
   if (!key) {
     throw new Error('Configura SUPABASE_SERVICE_ROLE_KEY o NEXT_PUBLIC_SUPABASE_ANON_KEY');
   }
-  return createClient(url, key);
+  return createClient(url, key, {
+    db: { schema: 'public' },
+  });
 }

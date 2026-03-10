@@ -289,8 +289,13 @@ export async function insertVehicleInSupabase(payload: VehicleInsertPayload): Pr
 
     if (error) {
       console.error('[vehicles] insertVehicleInSupabase error:', error);
-      const msg = error.message.includes('schema cache') || error.message.includes('Could not find')
-        ? 'La tabla vehicles no existe o el schema cache está desactualizado. Ejecuta supabase/schema.sql en Supabase SQL Editor y luego: SELECT pg_notification_queue_usage();'
+      const isSchemaError = error.message.includes('schema cache') ||
+        error.message.includes('Could not find') ||
+        error.message.includes('relation') ||
+        error.message.includes('does not exist') ||
+        error.message.includes('PGRST');
+      const msg = isSchemaError
+        ? `Tabla vehicles no encontrada. Ejecuta supabase/setup-vehicles.sql en Supabase SQL Editor. (${error.message})`
         : error.message;
       return { success: false, error: msg };
     }
@@ -348,7 +353,7 @@ export async function updateVehicleInSupabase(id: string, payload: VehicleUpdate
     if (error) {
       console.error('[vehicles] updateVehicleInSupabase error:', error);
       const msg = error.message.includes('schema cache') || error.message.includes('Could not find')
-        ? 'La tabla vehicles no existe o el schema cache está desactualizado. Ejecuta supabase/schema.sql en Supabase SQL Editor y luego: SELECT pg_notification_queue_usage();'
+        ? 'La tabla vehicles no existe o el schema cache está desactualizado. Ejecuta supabase/setup-vehicles.sql en Supabase SQL Editor. Luego ejecuta supabase/reload-schema.sql y, si persiste, pausa y reanuda el proyecto.'
         : error.message;
       return { success: false, error: msg };
     }
@@ -376,7 +381,7 @@ export async function deleteVehicleFromSupabase(id: string): Promise<{ success: 
     if (error) {
       console.error('[vehicles] deleteVehicleFromSupabase error:', error);
       const msg = error.message.includes('schema cache') || error.message.includes('Could not find')
-        ? 'La tabla vehicles no existe o el schema cache está desactualizado. Ejecuta supabase/schema.sql en Supabase SQL Editor y luego: SELECT pg_notification_queue_usage();'
+        ? 'La tabla vehicles no existe o el schema cache está desactualizado. Ejecuta supabase/setup-vehicles.sql en Supabase SQL Editor. Luego ejecuta supabase/reload-schema.sql y, si persiste, pausa y reanuda el proyecto.'
         : error.message;
       return { success: false, error: msg };
     }
