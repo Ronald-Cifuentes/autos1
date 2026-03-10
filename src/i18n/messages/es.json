@@ -31,7 +31,11 @@
     "inventory": "Inventario",
     "financing": "Financiación",
     "tradeIn": "Valorar mi usado",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "cart": "Carrito",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "myData": "Mis datos"
   },
   "home": {
     "heroTitle": "Encuentra tu próximo auto con confianza",
@@ -88,6 +92,7 @@
     "noResults": "No hay vehículos que coincidan",
     "noResultsHint": "Prueba ajustando los filtros o explora todo el inventario.",
     "viewDetail": "Ver detalle",
+    "addToCart": "Agregar al carrito",
     "from": "Desde",
     "sortRelevance": "Más relevantes",
     "sortPriceAsc": "Menor precio",
@@ -227,7 +232,21 @@
     "testDrives": "Pruebas de manejo",
     "testDrivesDesc": "Gestiona tus citas agendadas",
     "reservations": "Reservas",
-    "reservationsDesc": "Vehículos que has apartado"
+    "reservationsDesc": "Vehículos que has apartado",
+    "logout": "Cerrar sesión",
+    "myData": "Mis datos",
+    "paymentMethods": "Medios de pago",
+    "paymentMethodsDesc": "Tarjetas guardadas de forma segura"
+  },
+  "cart": {
+    "title": "Carrito de compras",
+    "empty": "Tu carrito está vacío",
+    "emptyHint": "Agrega vehículos desde el catálogo para continuar.",
+    "total": "Total",
+    "checkout": "Pagar ahora",
+    "createOrder": "Crear orden de compra",
+    "createOrderHint": "Enviaremos tu orden por WhatsApp para que un asesor te contacte.",
+    "remove": "Quitar"
   },
   "footer": {
     "inventory": "Inventario",

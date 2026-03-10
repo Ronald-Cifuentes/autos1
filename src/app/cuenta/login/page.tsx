@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useForm } from 'react-hook-form';
@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { useI18n } from '@/i18n/context';
+import { useAuth } from '@/contexts/auth-context';
 import { createClient } from '@/lib/supabase/client';
 import { ArrowLeft } from 'lucide-react';
 
@@ -21,8 +22,15 @@ type FormData = {
 
 export default function LoginPage() {
   const { t, isLoading } = useI18n();
+  const { user, isLoading: authLoading } = useAuth();
   const router = useRouter();
   const [authError, setAuthError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      router.replace('/cuenta');
+    }
+  }, [user, authLoading, router]);
 
   const schema = z.object({
     email: z.string().min(1, t('common.emailRequired')).email(t('common.emailInvalid')),
@@ -70,7 +78,7 @@ export default function LoginPage() {
     typeof process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY === 'string' &&
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY.length > 0;
 
-  if (isLoading) {
+  if (isLoading || authLoading || user) {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-md mx-auto animate-pulse">

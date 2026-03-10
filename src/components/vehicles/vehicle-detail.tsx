@@ -12,6 +12,7 @@ import {
   Shield,
   ChevronLeft,
   ChevronRight,
+  ShoppingCart,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -31,6 +32,7 @@ import type { Vehicle } from '@/types/database';
 import { MOCK_VEHICLES } from '@/lib/data/vehicles';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
+import { useCart } from '@/contexts/cart-context';
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56912345678';
 
@@ -40,6 +42,7 @@ interface VehicleDetailProps {
 
 export function VehicleDetail({ vehicle }: VehicleDetailProps) {
   const { t } = useI18n();
+  const { addItem } = useCart();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
 
@@ -269,6 +272,10 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
                       <CreditCard className="h-4 w-4" />
                       Solicitar preaprobación
                     </Link>
+                  </Button>
+                  <Button className="w-full" onClick={() => { addItem(vehicle); trackEvent('cart_added', { vehicle_id: vehicle.id }); }}>
+                    <ShoppingCart className="h-4 w-4" />
+                    {t('catalog.addToCart')}
                   </Button>
                   <Button className="w-full" asChild>
                     <Link href={`/reservar/${vehicle.slug}`}>

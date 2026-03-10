@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart } from 'lucide-react';
+import { Heart, ShoppingCart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import type { Vehicle } from '@/types/database';
 import { cn } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/i18n/context';
+import { useCart } from '@/contexts/cart-context';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -20,6 +21,7 @@ interface VehicleCardProps {
 
 export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCardProps) {
   const { t } = useI18n();
+  const { addItem } = useCart();
   const primaryImage = vehicle.images?.find((i) => i.is_primary) || vehicle.images?.[0];
   const imgUrl = primaryImage?.url || 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800';
   const monthlyEstimate = Math.round(vehicle.price / 48);
@@ -65,9 +67,25 @@ export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCa
             <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatPrice(vehicle.price)}</span>
             <span className="text-sm text-slate-500 dark:text-slate-400">{t('catalog.from')} {formatPrice(monthlyEstimate)}/mes</span>
           </div>
-          <span className="mt-3 flex h-11 w-full items-center justify-center rounded-lg border border-slate-800 bg-slate-900 font-medium text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-900">
-            {t('catalog.viewDetail')}
-          </span>
+          <div className="mt-3 flex gap-2">
+            <span className="flex-1 flex h-11 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 font-medium text-white dark:border-slate-200 dark:bg-slate-100 dark:text-slate-900">
+              {t('catalog.viewDetail')}
+            </span>
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-11 w-11 shrink-0"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                addItem(vehicle);
+                trackEvent('cart_added', { vehicle_id: vehicle.id });
+              }}
+              aria-label={t('catalog.addToCart')}
+            >
+              <ShoppingCart className="h-4 w-4" />
+            </Button>
+          </div>
         </CardContent>
       </Link>
     </Card>

@@ -2,11 +2,19 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X, Car, Phone } from 'lucide-react';
+import { Menu, X, Car, Phone, ShoppingCart, User, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { LanguageSelector } from '@/components/ui/language-selector';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { useI18n } from '@/i18n/context';
+import { useAuth } from '@/contexts/auth-context';
+import { useCart } from '@/contexts/cart-context';
 
 const navLinks = [
   { href: '/vehiculos', labelKey: 'nav.inventory' },
@@ -15,9 +23,14 @@ const navLinks = [
   { href: '/contacto', labelKey: 'nav.contact' },
 ];
 
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56912345678';
+const PHONE_NUMBER = WHATSAPP_NUMBER.replace(/\D/g, '');
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useI18n();
+  const { user, isLoading, signOut } = useAuth();
+  const { totalItems } = useCart();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:border-slate-800 dark:bg-slate-900/95">
@@ -43,14 +56,14 @@ export function Header() {
           <ThemeToggle />
           <LanguageSelector />
           <Button variant="ghost" size="sm" asChild>
-            <a href="tel:+56912345678" aria-label={t('common.call')}>
+            <a href={`tel:+${PHONE_NUMBER}`} aria-label={t('common.call')}>
               <Phone className="h-4 w-4" />
               {t('common.call')}
             </a>
           </Button>
           <Button variant="whatsapp" size="sm" asChild>
             <a
-              href="https://wa.me/56912345678"
+              href={`https://wa.me/${PHONE_NUMBER}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t('common.whatsapp')}
@@ -58,9 +71,50 @@ export function Header() {
               {t('common.whatsapp')}
             </a>
           </Button>
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/cuenta">{t('common.myAccount')}</Link>
+          <Button variant="ghost" size="sm" asChild>
+            <Link href="/carrito" className="relative">
+              <ShoppingCart className="h-4 w-4" />
+              {totalItems > 0 && (
+                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-slate-900 text-[10px] font-medium text-white dark:bg-slate-100 dark:text-slate-900">
+                  {totalItems > 9 ? '9+' : totalItems}
+                </span>
+              )}
+            </Link>
           </Button>
+          {!isLoading && (
+            user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="min-w-[140px] justify-between">
+                    <User className="h-4 w-4" />
+                    {user.email?.split('@')[0] || t('common.myAccount')}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem asChild>
+                    <Link href="/cuenta">{t('common.myAccount')}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/cuenta/datos">{t('nav.myData')}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/carrito">{t('nav.cart')}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    className="text-red-600 dark:text-red-400 focus:text-red-700 dark:focus:text-red-300"
+                    onClick={() => signOut()}
+                  >
+                    <LogOut className="h-4 w-4" />
+                    {t('nav.logout')}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button variant="outline" size="sm" asChild>
+                <Link href="/cuenta/login">{t('nav.login')}</Link>
+              </Button>
+            )
+          )}
         </div>
 
         <div className="flex md:hidden items-center gap-2">
@@ -94,15 +148,40 @@ export function Header() {
             ))}
             <div className="flex flex-col gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
               <Button variant="whatsapp" className="w-full min-h-[44px]" asChild>
-                <a href="https://wa.me/56912345678" target="_blank" rel="noopener noreferrer">
+                <a href={`https://wa.me/${PHONE_NUMBER}`} target="_blank" rel="noopener noreferrer">
                   {t('common.whatsapp')}
                 </a>
               </Button>
               <Button variant="outline" className="min-h-[44px]" asChild>
-                <Link href="/cuenta" onClick={() => setMobileOpen(false)}>
-                  {t('common.myAccount')}
+                <Link href="/carrito" onClick={() => setMobileOpen(false)}>
+                  {t('nav.cart')} {totalItems > 0 && `(${totalItems})`}
                 </Link>
               </Button>
+              {!isLoading && (
+                user ? (
+                  <>
+                    <Button variant="outline" className="min-h-[44px]" asChild>
+                      <Link href="/cuenta" onClick={() => setMobileOpen(false)}>
+                        {t('common.myAccount')}
+                      </Link>
+                    </Button>
+                    <Button variant="outline" className="min-h-[44px]" asChild>
+                      <Link href="/cuenta/datos" onClick={() => setMobileOpen(false)}>
+                        {t('nav.myData')}
+                      </Link>
+                    </Button>
+                    <Button variant="outline" className="min-h-[44px] text-red-600 dark:text-red-400" onClick={() => { signOut(); setMobileOpen(false); }}>
+                      {t('nav.logout')}
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="outline" className="min-h-[44px]" asChild>
+                    <Link href="/cuenta/login" onClick={() => setMobileOpen(false)}>
+                      {t('nav.login')}
+                    </Link>
+                  </Button>
+                )
+              )}
             </div>
           </nav>
         </div>

@@ -13,7 +13,8 @@ type AnalyticsEvent =
   | 'test_drive_started'
   | 'test_drive_booked'
   | 'reservation_started'
-  | 'reservation_paid';
+  | 'reservation_paid'
+  | 'cart_added';
 
 interface EventData {
   [key: string]: string | number | boolean | undefined;

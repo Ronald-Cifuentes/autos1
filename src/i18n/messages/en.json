@@ -31,7 +31,11 @@
     "inventory": "Inventory",
     "financing": "Financing",
     "tradeIn": "Value my trade-in",
-    "contact": "Contact"
+    "contact": "Contact",
+    "cart": "Cart",
+    "login": "Log in",
+    "logout": "Log out",
+    "myData": "My data"
   },
   "home": {
     "heroTitle": "Find your next car with confidence",
@@ -88,6 +92,7 @@
     "noResults": "No vehicles match",
     "noResultsHint": "Try adjusting the filters or explore the full inventory.",
     "viewDetail": "View detail",
+    "addToCart": "Add to cart",
     "from": "From",
     "sortRelevance": "Most relevant",
     "sortPriceAsc": "Lowest price",
@@ -227,7 +232,21 @@
     "testDrives": "Test drives",
     "testDrivesDesc": "Manage your scheduled appointments",
     "reservations": "Reservations",
-    "reservationsDesc": "Vehicles you have reserved"
+    "reservationsDesc": "Vehicles you have reserved",
+    "logout": "Log out",
+    "myData": "My data",
+    "paymentMethods": "Payment methods",
+    "paymentMethodsDesc": "Cards saved securely"
+  },
+  "cart": {
+    "title": "Shopping cart",
+    "empty": "Your cart is empty",
+    "emptyHint": "Add vehicles from the catalog to continue.",
+    "total": "Total",
+    "checkout": "Pay now",
+    "createOrder": "Create purchase order",
+    "createOrderHint": "We will send your order via WhatsApp so an advisor can contact you.",
+    "remove": "Remove"
   },
   "footer": {
     "inventory": "Inventory",
