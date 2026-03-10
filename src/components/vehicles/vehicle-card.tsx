@@ -10,6 +10,7 @@ import { formatPrice, formatMileage, FUEL_LABELS, TRANSMISSION_LABELS, CONDITION
 import type { Vehicle } from '@/types/database';
 import { cn } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
+import { useI18n } from '@/i18n/context';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -18,6 +19,7 @@ interface VehicleCardProps {
 }
 
 export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCardProps) {
+  const { t } = useI18n();
   const primaryImage = vehicle.images?.find((i) => i.is_primary) || vehicle.images?.[0];
   const imgUrl = primaryImage?.url || 'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800';
   const monthlyEstimate = Math.round(vehicle.price / 48);
@@ -53,18 +55,18 @@ export function VehicleCard({ vehicle, isFavorite, onFavoriteToggle }: VehicleCa
           </Button>
         </div>
         <CardContent className="p-4">
-          <h3 className="font-semibold text-slate-900 line-clamp-1">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 line-clamp-1">
             {vehicle.brand} {vehicle.model} {vehicle.version && ` ${vehicle.version}`}
           </h3>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             {vehicle.year} • {vehicle.mileage != null ? formatMileage(vehicle.mileage) : '0 km'} • {FUEL_LABELS[vehicle.fuel]} • {TRANSMISSION_LABELS[vehicle.transmission]}
           </p>
           <div className="mt-3 flex items-baseline justify-between gap-2">
-            <span className="text-lg font-bold text-slate-900">{formatPrice(vehicle.price)}</span>
-            <span className="text-sm text-slate-500">Desde {formatPrice(monthlyEstimate)}/mes</span>
+            <span className="text-lg font-bold text-slate-900 dark:text-slate-100">{formatPrice(vehicle.price)}</span>
+            <span className="text-sm text-slate-500 dark:text-slate-400">{t('catalog.from')} {formatPrice(monthlyEstimate)}/mes</span>
           </div>
-          <span className="mt-3 flex h-11 w-full items-center justify-center rounded-lg bg-slate-900 font-medium text-white">
-            Ver detalle
+          <span className="mt-3 flex h-11 w-full items-center justify-center rounded-lg bg-slate-900 dark:bg-slate-100 font-medium text-white dark:text-slate-900">
+            {t('catalog.viewDetail')}
           </span>
         </CardContent>
       </Link>

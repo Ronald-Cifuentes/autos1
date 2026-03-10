@@ -4,23 +4,26 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X, Car, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { LanguageSelector } from '@/components/ui/language-selector';
+import { useI18n } from '@/i18n/context';
 
 const navLinks = [
-  { href: '/vehiculos', label: 'Inventario' },
-  { href: '/financiacion', label: 'Financiación' },
-  { href: '/trade-in', label: 'Valorar mi usado' },
-  { href: '/contacto', label: 'Contacto' },
+  { href: '/vehiculos', labelKey: 'nav.inventory' },
+  { href: '/financiacion', labelKey: 'nav.financing' },
+  { href: '/trade-in', labelKey: 'nav.tradeIn' },
+  { href: '/contacto', labelKey: 'nav.contact' },
 ];
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t } = useI18n();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 font-semibold text-slate-900">
-          <Car className="h-8 w-8 text-slate-700" aria-hidden />
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 dark:border-slate-800 dark:bg-slate-900/95">
+      <div className="container mx-auto flex h-16 min-h-[44px] items-center justify-between px-4">
+        <Link href="/" className="flex min-h-[44px] min-w-[44px] items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+          <Car className="h-8 w-8 text-slate-700 dark:text-slate-300" aria-hidden />
           <span>AutoPremium</span>
         </Link>
 
@@ -29,18 +32,20 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors"
+              className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 transition-colors min-h-[44px] flex items-center"
             >
-              {link.label}
+              {t(link.labelKey)}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-2">
+          <ThemeToggle />
+          <LanguageSelector />
           <Button variant="ghost" size="sm" asChild>
-            <a href="tel:+56912345678" aria-label="Llamar">
+            <a href="tel:+56912345678" aria-label={t('common.call')}>
               <Phone className="h-4 w-4" />
-              Llamar
+              {t('common.call')}
             </a>
           </Button>
           <Button variant="whatsapp" size="sm" asChild>
@@ -48,50 +53,54 @@ export function Header() {
               href="https://wa.me/56912345678"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp"
+              aria-label={t('common.whatsapp')}
             >
-              WhatsApp
+              {t('common.whatsapp')}
             </a>
           </Button>
           <Button variant="outline" size="sm" asChild>
-            <Link href="/cuenta">Mi cuenta</Link>
+            <Link href="/cuenta">{t('common.myAccount')}</Link>
           </Button>
         </div>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          aria-expanded={mobileOpen}
-          aria-label="Menú"
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </Button>
+        <div className="flex md:hidden items-center gap-2">
+          <ThemeToggle />
+          <LanguageSelector />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="min-h-[44px] min-w-[44px]"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-expanded={mobileOpen}
+            aria-label="Menú"
+          >
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </Button>
+        </div>
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4">
+        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4">
           <nav className="flex flex-col gap-2" aria-label="Menú móvil">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="py-3 text-base font-medium text-slate-700"
+                className="py-3 text-base font-medium text-slate-700 dark:text-slate-300 min-h-[44px] flex items-center"
                 onClick={() => setMobileOpen(false)}
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
-            <div className="flex flex-col gap-2 pt-4 border-t border-slate-200">
-              <Button variant="whatsapp" className="w-full" asChild>
+            <div className="flex flex-col gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <Button variant="whatsapp" className="w-full min-h-[44px]" asChild>
                 <a href="https://wa.me/56912345678" target="_blank" rel="noopener noreferrer">
-                  WhatsApp
+                  {t('common.whatsapp')}
                 </a>
               </Button>
-              <Button variant="outline" asChild>
+              <Button variant="outline" className="min-h-[44px]" asChild>
                 <Link href="/cuenta" onClick={() => setMobileOpen(false)}>
-                  Mi cuenta
+                  {t('common.myAccount')}
                 </Link>
               </Button>
             </div>

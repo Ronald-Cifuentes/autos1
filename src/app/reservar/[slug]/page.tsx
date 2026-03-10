@@ -49,7 +49,7 @@ export default function ReservePage() {
   if (!vehicle) {
     return (
       <div className="container mx-auto px-4 py-12 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Vehículo no encontrado</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Vehículo no encontrado</h1>
         <Button className="mt-4" asChild>
           <Link href="/vehiculos">Ver inventario</Link>
         </Button>
@@ -61,11 +61,11 @@ export default function ReservePage() {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-xl mx-auto text-center">
-          <h1 className="text-2xl font-bold text-slate-900">Reserva confirmada</h1>
-          <p className="mt-4 text-slate-600">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Reserva confirmada</h1>
+          <p className="mt-4 text-slate-600 dark:text-slate-400">
             Tu vehículo {vehicle.brand} {vehicle.model} {vehicle.year} está reservado por {RESERVATION_DAYS} días.
           </p>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Recibirás un correo con los detalles. La señal es reembolsable si no concretas la compra.
           </p>
           <Button className="mt-8" asChild>
@@ -79,20 +79,20 @@ export default function ReservePage() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-2xl mx-auto">
-        <nav className="mb-6 text-sm text-slate-600">
-          <Link href={`/vehiculos/${vehicle.slug}`} className="hover:text-slate-900">
+        <nav className="mb-6 text-sm text-slate-600 dark:text-slate-400">
+          <Link href={`/vehiculos/${vehicle.slug}`} className="hover:text-slate-900 dark:hover:text-slate-100">
             ← Volver al vehículo
           </Link>
         </nav>
-        <h1 className="text-3xl font-bold text-slate-900">Reservar vehículo</h1>
-        <p className="mt-2 text-slate-600">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Reservar vehículo</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
           {vehicle.brand} {vehicle.model} {vehicle.year}
         </p>
 
         <Card className="mt-8">
           <CardContent className="pt-6">
-            <h2 className="font-semibold text-slate-900">Condiciones de la reserva</h2>
-            <ul className="mt-4 space-y-2 text-sm text-slate-600">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100">Condiciones de la reserva</h2>
+            <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-400">
               <li>• Señal: {formatPrice(signalAmount)} (5% del valor)</li>
               <li>• Duración: {RESERVATION_DAYS} días hábiles</li>
               <li>• La señal es reembolsable si no concretas la compra</li>
@@ -124,8 +124,8 @@ export default function ReservePage() {
             )}
           </div>
           <div className="rounded-lg bg-slate-50 p-4">
-            <p className="text-sm text-slate-600">Total a pagar ahora</p>
-            <p className="text-2xl font-bold text-slate-900">{formatPrice(signalAmount)}</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Total a pagar ahora</p>
+            <p className="text-2xl font-bold text-slate-900 dark:text-slate-100">{formatPrice(signalAmount)}</p>
           </div>
           <Button type="submit" size="lg" className="w-full">
             Pagar señal y reservar

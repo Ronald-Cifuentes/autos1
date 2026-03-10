@@ -30,6 +30,7 @@ import { VehicleCard } from '@/components/vehicles/vehicle-card';
 import type { Vehicle } from '@/types/database';
 import { MOCK_VEHICLES } from '@/lib/data/vehicles';
 import { trackEvent } from '@/lib/analytics';
+import { useI18n } from '@/i18n/context';
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '56912345678';
 
@@ -38,6 +39,7 @@ interface VehicleDetailProps {
 }
 
 export function VehicleDetail({ vehicle }: VehicleDetailProps) {
+  const { t } = useI18n();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isFavorite, setIsFavorite] = useState(false);
 
@@ -55,11 +57,11 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="container mx-auto px-4 py-6">
-        <nav className="mb-6 text-sm text-slate-600">
-          <Link href="/vehiculos" className="hover:text-slate-900">
-            ← Volver al inventario
+        <nav className="mb-6 text-sm text-slate-600 dark:text-slate-400">
+          <Link href="/vehiculos" className="hover:text-slate-900 dark:hover:text-slate-100">
+            ← {t('vehicle.backToInventory')}
           </Link>
         </nav>
 
@@ -86,7 +88,7 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
               <Button
                 variant="secondary"
                 size="icon"
-                className="absolute top-4 right-4 rounded-full bg-white/90"
+                className="absolute top-4 right-4 rounded-full bg-white/90 dark:bg-slate-900/90"
                 onClick={() => {
                   setIsFavorite(!isFavorite);
                   trackEvent('favorite_toggled', { vehicle_id: vehicle.id });
@@ -137,58 +139,58 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
             {/* Info técnica */}
             <Card>
               <CardHeader>
-                <h2 className="text-lg font-semibold">Especificaciones técnicas</h2>
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{t('vehicle.specs')}</h2>
               </CardHeader>
               <CardContent>
                 <dl className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <dt className="text-sm text-slate-500">Marca / Modelo</dt>
-                    <dd className="font-medium">{vehicle.brand} {vehicle.model} {vehicle.version}</dd>
+                    <dt className="text-sm text-slate-500 dark:text-slate-400">Marca / Modelo</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.brand} {vehicle.model} {vehicle.version}</dd>
                   </div>
                   <div>
-                    <dt className="text-sm text-slate-500">Año</dt>
-                    <dd className="font-medium">{vehicle.year}</dd>
+                    <dt className="text-sm text-slate-500 dark:text-slate-400">Año</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.year}</dd>
                   </div>
                   <div>
-                    <dt className="text-sm text-slate-500">Kilometraje</dt>
-                    <dd className="font-medium">{vehicle.mileage != null ? formatMileage(vehicle.mileage) : '0 km'}</dd>
+                    <dt className="text-sm text-slate-500 dark:text-slate-400">Kilometraje</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.mileage != null ? formatMileage(vehicle.mileage) : '0 km'}</dd>
                   </div>
                   <div>
-                    <dt className="text-sm text-slate-500">Combustible</dt>
-                    <dd className="font-medium">{FUEL_LABELS[vehicle.fuel]}</dd>
+                    <dt className="text-sm text-slate-500 dark:text-slate-400">Combustible</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">{FUEL_LABELS[vehicle.fuel]}</dd>
                   </div>
                   <div>
-                    <dt className="text-sm text-slate-500">Transmisión</dt>
-                    <dd className="font-medium">{TRANSMISSION_LABELS[vehicle.transmission]}</dd>
+                    <dt className="text-sm text-slate-500 dark:text-slate-400">Transmisión</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">{TRANSMISSION_LABELS[vehicle.transmission]}</dd>
                   </div>
                   {vehicle.drive && (
                     <div>
-                      <dt className="text-sm text-slate-500">Tracción</dt>
-                      <dd className="font-medium">{DRIVE_LABELS[vehicle.drive]}</dd>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Tracción</dt>
+                      <dd className="font-medium text-slate-900 dark:text-slate-100">{DRIVE_LABELS[vehicle.drive]}</dd>
                     </div>
                   )}
                   {vehicle.body_type && (
                     <div>
-                      <dt className="text-sm text-slate-500">Carrocería</dt>
-                      <dd className="font-medium">{BODY_LABELS[vehicle.body_type]}</dd>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Carrocería</dt>
+                      <dd className="font-medium text-slate-900 dark:text-slate-100">{BODY_LABELS[vehicle.body_type]}</dd>
                     </div>
                   )}
                   {vehicle.engine_displacement && (
                     <div>
-                      <dt className="text-sm text-slate-500">Cilindrada</dt>
-                      <dd className="font-medium">{vehicle.engine_displacement} cc</dd>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Cilindrada</dt>
+                      <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.engine_displacement} cc</dd>
                     </div>
                   )}
                   {vehicle.power_hp && (
                     <div>
-                      <dt className="text-sm text-slate-500">Potencia</dt>
-                      <dd className="font-medium">{vehicle.power_hp} HP</dd>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Potencia</dt>
+                      <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.power_hp} HP</dd>
                     </div>
                   )}
                   {vehicle.color && (
                     <div>
-                      <dt className="text-sm text-slate-500">Color</dt>
-                      <dd className="font-medium">{vehicle.color}</dd>
+                      <dt className="text-sm text-slate-500 dark:text-slate-400">Color</dt>
+                      <dd className="font-medium text-slate-900 dark:text-slate-100">{vehicle.color}</dd>
                     </div>
                   )}
                 </dl>
@@ -198,17 +200,17 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
             {vehicle.description && (
               <Card>
                 <CardHeader>
-                  <h2 className="text-lg font-semibold">Descripción</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">{t('vehicle.description')}</h2>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-slate-600 whitespace-pre-line">{vehicle.description}</p>
+                  <p className="text-slate-600 dark:text-slate-400 whitespace-pre-line">{vehicle.description}</p>
                 </CardContent>
               </Card>
             )}
 
             {similarVehicles.length > 0 && (
               <div>
-                <h2 className="text-lg font-semibold mb-4">Vehículos similares</h2>
+                <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">{t('vehicle.similar')}</h2>
                 <div className="grid gap-4 sm:grid-cols-3">
                   {similarVehicles.map((v) => (
                     <VehicleCard key={v.id} vehicle={v} />
@@ -222,19 +224,19 @@ export function VehicleDetail({ vehicle }: VehicleDetailProps) {
             {/* Precio y CTAs */}
             <Card className="sticky top-24">
               <CardContent className="p-6">
-                <h1 className="text-xl font-bold text-slate-900">
+                <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                   {vehicle.brand} {vehicle.model} {vehicle.version && ` ${vehicle.version}`}
                 </h1>
-                <p className="text-slate-500 mt-1">{vehicle.year}</p>
+                <p className="text-slate-500 dark:text-slate-400 mt-1">{vehicle.year}</p>
                 <div className="mt-4">
-                  <span className="text-2xl font-bold text-slate-900">{formatPrice(vehicle.price)}</span>
+                  <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{formatPrice(vehicle.price)}</span>
                   {vehicle.original_price && (
-                    <span className="ml-2 text-sm text-slate-500 line-through">
+                    <span className="ml-2 text-sm text-slate-500 dark:text-slate-400 line-through">
                       {formatPrice(vehicle.original_price)}
                     </span>
                   )}
                 </div>
-                <p className="text-sm text-slate-600 mt-1">
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
                   Cuota estimada desde {formatPrice(monthlyEstimate)}/mes
                 </p>
 

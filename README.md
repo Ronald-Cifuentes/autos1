@@ -84,6 +84,15 @@ src/
 └── types/
 ```
 
+## Requisitos innegociables
+
+- **Mobile First**: Breakpoints min-width, touch targets 44px, navegación móvil
+- **Clean Architecture**: Domain, Application, Infrastructure, Presentation
+- **SOLID**: Interfaces, inyección de dependencias, responsabilidad única
+- **Seguridad**: Headers (CSP, HSTS), sanitización, rate limiting
+- **Light/Dark mode**: next-themes, toggle en header
+- **Language selector**: i18n con Español/English, persistencia en cookie
+
 ## Funcionalidades
 
 - **Home**: Hero, buscador, beneficios, destacados, testimonios, CTAs

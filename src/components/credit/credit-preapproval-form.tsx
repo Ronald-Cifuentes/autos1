@@ -84,11 +84,11 @@ export function CreditPreapprovalForm({ vehicleSlug, estimatedMonthly }: CreditP
     return (
       <Card className="mt-8">
         <CardContent className="pt-6 text-center">
-          <h2 className="text-xl font-semibold text-slate-900">Solicitud enviada</h2>
-          <p className="mt-2 text-slate-600">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Solicitud enviada</h2>
+          <p className="mt-2 text-slate-600 dark:text-slate-400">
             Recibirás un correo de confirmación. Un asesor se pondrá en contacto en 24-48 horas hábiles.
           </p>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Documentos que podrías necesitar: cédula de identidad, últimos 3 liquidaciones de sueldo, certificado de antigüedad laboral.
           </p>
           <Button className="mt-6" asChild>
@@ -107,7 +107,7 @@ export function CreditPreapprovalForm({ vehicleSlug, estimatedMonthly }: CreditP
           style={{ transform: `translateX(-${100 - (step / 3) * 100}%)` }}
         />
       </Progress.Root>
-      <p className="mt-2 text-sm text-slate-500">Paso {step} de 3</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Paso {step} de 3</p>
 
       {step === 1 && (
         <form onSubmit={onStep1} className="mt-8 space-y-4">

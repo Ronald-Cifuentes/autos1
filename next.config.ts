@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from './src/lib/security/headers';
 
 const nextConfig: NextConfig = {
   images: {
@@ -9,6 +10,17 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: Object.entries(securityHeaders).map(([key, value]) => ({
+          key,
+          value,
+        })),
+      },
+    ];
   },
 };
 

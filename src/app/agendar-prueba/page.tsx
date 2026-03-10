@@ -71,8 +71,8 @@ function TestDriveContent() {
     return (
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-xl mx-auto text-center">
-          <h1 className="text-2xl font-bold text-slate-900">Prueba de manejo agendada</h1>
-          <p className="mt-4 text-slate-600">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">Prueba de manejo agendada</h1>
+          <p className="mt-4 text-slate-600 dark:text-slate-400">
             Recibirás un correo de confirmación. Si necesitas cambiar la fecha, contáctanos por WhatsApp.
           </p>
           <Button className="mt-8" asChild>
@@ -86,13 +86,13 @@ function TestDriveContent() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-slate-900">Agendar prueba de manejo</h1>
-        <p className="mt-2 text-slate-600">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Agendar prueba de manejo</h1>
+        <p className="mt-2 text-slate-600 dark:text-slate-400">
           Elige sede, fecha y hora. Te confirmaremos por correo.
         </p>
 
         {vehicle && (
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Vehículo: {vehicle.brand} {vehicle.model} {vehicle.year}
           </p>
         )}
@@ -162,7 +162,7 @@ function TestDriveContent() {
 
           <Card>
             <CardContent className="pt-6 space-y-4">
-              <h2 className="font-semibold text-slate-900">Datos de contacto</h2>
+              <h2 className="font-semibold text-slate-900 dark:text-slate-100">Datos de contacto</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <Label htmlFor="name">Nombre</Label>

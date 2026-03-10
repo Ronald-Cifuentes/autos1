@@ -14,18 +14,20 @@ import {
 } from '@/components/ui/select';
 import { MOCK_BRANDS } from '@/lib/data/vehicles';
 import { trackEvent } from '@/lib/analytics';
-
-const PRICE_RANGES = [
-  { value: '0-15000000', label: 'Hasta $15.000.000' },
-  { value: '15000000-25000000', label: '$15M - $25M' },
-  { value: '25000000-35000000', label: '$25M - $35M' },
-  { value: '35000000-50000000', label: '$35M - $50M' },
-  { value: '50000000-999999999', label: 'Más de $50M' },
-];
+import { useI18n } from '@/i18n/context';
 
 export function Hero() {
+  const { t } = useI18n();
   const router = useRouter();
   const [brand, setBrand] = useState('');
+
+  const PRICE_RANGES = [
+    { value: '0-15000000', label: t('home.priceRanges.upTo15') },
+    { value: '15000000-25000000', label: t('home.priceRanges.15to25') },
+    { value: '25000000-35000000', label: t('home.priceRanges.25to35') },
+    { value: '35000000-50000000', label: t('home.priceRanges.35to50') },
+    { value: '50000000-999999999', label: t('home.priceRanges.over50') },
+  ];
   const [model, setModel] = useState('');
   const [priceRange, setPriceRange] = useState('');
   const [monthlyBudget, setMonthlyBudget] = useState('');
@@ -52,22 +54,22 @@ export function Hero() {
       <div className="container relative mx-auto px-4 py-16 md:py-24 lg:py-32">
         <div className="max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-            Encuentra tu próximo auto con confianza
+            {t('home.heroTitle')}
           </h1>
           <p className="mt-4 text-lg text-slate-300 md:text-xl">
-            Autos nuevos y usados certificados. Precio transparente, financiación flexible y garantía. Sin sorpresas.
+            {t('home.heroSubtitle')}
           </p>
         </div>
 
-        <form onSubmit={handleSearch} className="mt-10 rounded-xl bg-white p-4 shadow-xl md:p-6">
+        <form onSubmit={handleSearch} className="mt-10 rounded-xl bg-white dark:bg-slate-900 p-4 shadow-xl md:p-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="brand" className="mb-1 block text-sm font-medium text-slate-700">
-                Marca
+              <label htmlFor="brand" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t('home.brand')}
               </label>
               <Select value={brand} onValueChange={setBrand}>
                 <SelectTrigger id="brand">
-                  <SelectValue placeholder="Todas las marcas" />
+                  <SelectValue placeholder={t('home.allBrands')} />
                 </SelectTrigger>
                 <SelectContent>
                   {MOCK_BRANDS.map((b) => (
@@ -79,23 +81,23 @@ export function Hero() {
               </Select>
             </div>
             <div>
-              <label htmlFor="model" className="mb-1 block text-sm font-medium text-slate-700">
-                Modelo
+              <label htmlFor="model" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t('home.model')}
               </label>
               <Input
                 id="model"
-                placeholder="Ej: Corolla, CR-V"
+                placeholder={t('home.modelPlaceholder')}
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
               />
             </div>
             <div>
-              <label htmlFor="price" className="mb-1 block text-sm font-medium text-slate-700">
-                Rango de precio
+              <label htmlFor="price" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t('home.priceRange')}
               </label>
               <Select value={priceRange} onValueChange={setPriceRange}>
                 <SelectTrigger id="price">
-                  <SelectValue placeholder="Cualquier precio" />
+                  <SelectValue placeholder={t('home.anyPrice')} />
                 </SelectTrigger>
                 <SelectContent>
                   {PRICE_RANGES.map((r) => (
@@ -107,13 +109,13 @@ export function Hero() {
               </Select>
             </div>
             <div>
-              <label htmlFor="monthly" className="mb-1 block text-sm font-medium text-slate-700">
-                Cuota mensual máx.
+              <label htmlFor="monthly" className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300">
+                {t('home.maxMonthly')}
               </label>
               <Input
                 id="monthly"
                 type="number"
-                placeholder="Ej: 500000"
+                placeholder={t('home.monthlyPlaceholder')}
                 value={monthlyBudget}
                 onChange={(e) => setMonthlyBudget(e.target.value)}
               />
@@ -121,7 +123,7 @@ export function Hero() {
           </div>
           <Button type="submit" size="lg" className="mt-4 w-full md:w-auto">
             <Search className="h-4 w-4" aria-hidden />
-            Buscar vehículos
+            {t('home.searchVehicles')}
           </Button>
         </form>
       </div>

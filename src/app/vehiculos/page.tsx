@@ -17,16 +17,17 @@ import {
 import { MOCK_VEHICLES, MOCK_BRANDS } from '@/lib/data/vehicles';
 import { FUEL_LABELS, TRANSMISSION_LABELS, BODY_LABELS, CONDITION_LABELS } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
-
-const SORT_OPTIONS = [
-  { value: 'relevance', label: 'Más relevantes' },
-  { value: 'price_asc', label: 'Menor precio' },
-  { value: 'price_desc', label: 'Mayor precio' },
-  { value: 'year_desc', label: 'Más nuevos' },
-  { value: 'mileage_asc', label: 'Menor kilometraje' },
-];
+import { useI18n } from '@/i18n/context';
 
 function CatalogContent() {
+  const { t } = useI18n();
+  const SORT_OPTIONS = [
+    { value: 'relevance', label: t('catalog.sortRelevance') },
+    { value: 'price_asc', label: t('catalog.sortPriceAsc') },
+    { value: 'price_desc', label: t('catalog.sortPriceDesc') },
+    { value: 'year_desc', label: t('catalog.sortYear') },
+    { value: 'mileage_asc', label: t('catalog.sortMileage') },
+  ];
   const searchParams = useSearchParams();
   const router = useRouter();
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -91,7 +92,7 @@ function CatalogContent() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Inventario</h1>
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t('catalog.title')}</h1>
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
@@ -139,10 +140,10 @@ function CatalogContent() {
         <aside
           className={`w-full md:w-64 shrink-0 space-y-4 ${filtersOpen ? 'block' : 'hidden md:block'}`}
         >
-          <h3 className="font-semibold text-slate-900">Filtros</h3>
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t('catalog.filters')}</h3>
           <div className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-slate-700">Marca</label>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Marca</label>
               <Select value={marca || 'all'} onValueChange={(v) => updateFilter('marca', v === 'all' ? null : v)}>
                 <SelectTrigger id="filter-marca">
                   <SelectValue placeholder="Todas" />
@@ -158,7 +159,7 @@ function CatalogContent() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Condición</label>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Condición</label>
               <Select value={condicion || 'all'} onValueChange={(v) => updateFilter('condicion', v === 'all' ? null : v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Todas" />
@@ -174,7 +175,7 @@ function CatalogContent() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Combustible</label>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Combustible</label>
               <Select value={combustible || 'all'} onValueChange={(v) => updateFilter('combustible', v === 'all' ? null : v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Todos" />
@@ -190,7 +191,7 @@ function CatalogContent() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Transmisión</label>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Transmisión</label>
               <Select value={transmision || 'all'} onValueChange={(v) => updateFilter('transmision', v === 'all' ? null : v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Todas" />
@@ -206,7 +207,7 @@ function CatalogContent() {
               </Select>
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700">Carrocería</label>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Carrocería</label>
               <Select value={body || 'all'} onValueChange={(v) => updateFilter('body', v === 'all' ? null : v)}>
                 <SelectTrigger>
                   <SelectValue placeholder="Todas" />
@@ -225,15 +226,14 @@ function CatalogContent() {
         </aside>
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm text-slate-600 mb-4">
-            {filteredVehicles.length} vehículo{filteredVehicles.length !== 1 ? 's' : ''} encontrado
-            {filteredVehicles.length !== 1 ? 's' : ''}
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
+            {filteredVehicles.length} {t('catalog.results')}
           </p>
           {filteredVehicles.length === 0 ? (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-12 text-center">
-              <h3 className="font-semibold text-slate-900">No hay vehículos que coincidan</h3>
-              <p className="mt-1 text-slate-600">
-                Prueba ajustando los filtros o explora todo el inventario.
+            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-12 text-center">
+              <h3 className="font-semibold text-slate-900 dark:text-slate-100">{t('catalog.noResults')}</h3>
+              <p className="mt-1 text-slate-600 dark:text-slate-400">
+                {t('catalog.noResultsHint')}
               </p>
               <Button className="mt-4" asChild>
                 <a href="/vehiculos">Ver todo el inventario</a>
