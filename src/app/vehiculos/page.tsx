@@ -1,0 +1,283 @@
+'use client';
+
+import { useSearchParams, useRouter } from 'next/navigation';
+import { useMemo, useState, Suspense, useCallback } from 'react';
+import { LayoutGrid, List, SlidersHorizontal } from 'lucide-react';
+import { VehicleCard } from '@/components/vehicles/vehicle-card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { MOCK_VEHICLES, MOCK_BRANDS } from '@/lib/data/vehicles';
+import { FUEL_LABELS, TRANSMISSION_LABELS, BODY_LABELS, CONDITION_LABELS } from '@/lib/utils';
+import { trackEvent } from '@/lib/analytics';
+
+const SORT_OPTIONS = [
+  { value: 'relevance', label: 'Más relevantes' },
+  { value: 'price_asc', label: 'Menor precio' },
+  { value: 'price_desc', label: 'Mayor precio' },
+  { value: 'year_desc', label: 'Más nuevos' },
+  { value: 'mileage_asc', label: 'Menor kilometraje' },
+];
+
+function CatalogContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [sort, setSort] = useState('relevance');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  const marca = searchParams.get('marca') || '';
+  const precioMin = searchParams.get('precio_min');
+  const precioMax = searchParams.get('precio_max');
+  const cuotaMax = searchParams.get('cuota_max');
+  const condicion = searchParams.get('condicion') || '';
+  const combustible = searchParams.get('combustible') || '';
+  const transmision = searchParams.get('transmision') || '';
+  const body = searchParams.get('body') || '';
+
+  const filteredVehicles = useMemo(() => {
+    let result = [...MOCK_VEHICLES];
+
+    if (marca) result = result.filter((v) => v.brand === marca);
+    if (precioMin) result = result.filter((v) => v.price >= Number(precioMin));
+    if (precioMax) result = result.filter((v) => v.price <= Number(precioMax));
+    if (cuotaMax) {
+      const maxMonthly = Number(cuotaMax);
+      result = result.filter((v) => v.price / 48 <= maxMonthly);
+    }
+    if (condicion) result = result.filter((v) => v.condition === condicion);
+    if (combustible) result = result.filter((v) => v.fuel === combustible);
+    if (transmision) result = result.filter((v) => v.transmission === transmision);
+    if (body) result = result.filter((v) => v.body_type === body);
+
+    if (sort === 'price_asc') result.sort((a, b) => a.price - b.price);
+    else if (sort === 'price_desc') result.sort((a, b) => b.price - a.price);
+    else if (sort === 'year_desc') result.sort((a, b) => b.year - a.year);
+    else if (sort === 'mileage_asc')
+      result.sort((a, b) => (a.mileage ?? 999999) - (b.mileage ?? 999999));
+
+    return result;
+  }, [marca, precioMin, precioMax, cuotaMax, condicion, combustible, transmision, body, sort]);
+
+  const activeFiltersCount = [marca, precioMin, precioMax, condicion, combustible, transmision, body].filter(Boolean).length;
+
+  const updateFilter = useCallback(
+    (key: string, value: string | null) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (value && value !== 'all') params.set(key, value);
+      else params.delete(key);
+      router.push(`/vehiculos?${params.toString()}`);
+    },
+    [searchParams, router]
+  );
+
+  const toggleFavorite = (id: string) => {
+    setFavorites((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="text-2xl font-bold text-slate-900">Inventario</h1>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="md:hidden"
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            Filtros {activeFiltersCount > 0 && `(${activeFiltersCount})`}
+          </Button>
+          <Select value={sort} onValueChange={(v) => { setSort(v); trackEvent('filter_used', { sort: v }); }}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {SORT_OPTIONS.map((o) => (
+                <SelectItem key={o.value} value={o.value}>
+                  {o.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <div className="hidden sm:flex gap-1">
+            <Button
+              variant={viewMode === 'grid' ? 'default' : 'ghost'}
+              size="icon"
+              onClick={() => setViewMode('grid')}
+              aria-label="Vista grid"
+            >
+              <LayoutGrid className="h-4 w-4" />
+            </Button>
+            <Button
+              variant={viewMode === 'list' ? 'default' : 'ghost'}
+              size="icon"
+              onClick={() => setViewMode('list')}
+              aria-label="Vista lista"
+            >
+              <List className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-6 flex gap-8">
+        <aside
+          className={`w-full md:w-64 shrink-0 space-y-4 ${filtersOpen ? 'block' : 'hidden md:block'}`}
+        >
+          <h3 className="font-semibold text-slate-900">Filtros</h3>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm font-medium text-slate-700">Marca</label>
+              <Select value={marca || 'all'} onValueChange={(v) => updateFilter('marca', v === 'all' ? null : v)}>
+                <SelectTrigger id="filter-marca">
+                  <SelectValue placeholder="Todas" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas</SelectItem>
+                  {MOCK_BRANDS.map((b) => (
+                    <SelectItem key={b} value={b}>
+                      {b}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700">Condición</label>
+              <Select value={condicion || 'all'} onValueChange={(v) => updateFilter('condicion', v === 'all' ? null : v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Todas" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas</SelectItem>
+                  {Object.entries(CONDITION_LABELS).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700">Combustible</label>
+              <Select value={combustible || 'all'} onValueChange={(v) => updateFilter('combustible', v === 'all' ? null : v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Todos" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todos</SelectItem>
+                  {Object.entries(FUEL_LABELS).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700">Transmisión</label>
+              <Select value={transmision || 'all'} onValueChange={(v) => updateFilter('transmision', v === 'all' ? null : v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Todas" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas</SelectItem>
+                  {Object.entries(TRANSMISSION_LABELS).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700">Carrocería</label>
+              <Select value={body || 'all'} onValueChange={(v) => updateFilter('body', v === 'all' ? null : v)}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Todas" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">Todas</SelectItem>
+                  {Object.entries(BODY_LABELS).map(([k, v]) => (
+                    <SelectItem key={k} value={k}>
+                      {v}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </aside>
+
+        <div className="flex-1 min-w-0">
+          <p className="text-sm text-slate-600 mb-4">
+            {filteredVehicles.length} vehículo{filteredVehicles.length !== 1 ? 's' : ''} encontrado
+            {filteredVehicles.length !== 1 ? 's' : ''}
+          </p>
+          {filteredVehicles.length === 0 ? (
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-12 text-center">
+              <h3 className="font-semibold text-slate-900">No hay vehículos que coincidan</h3>
+              <p className="mt-1 text-slate-600">
+                Prueba ajustando los filtros o explora todo el inventario.
+              </p>
+              <Button className="mt-4" asChild>
+                <a href="/vehiculos">Ver todo el inventario</a>
+              </Button>
+            </div>
+          ) : (
+            <div
+              className={
+                viewMode === 'grid'
+                  ? 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3'
+                  : 'flex flex-col gap-4'
+              }
+            >
+              {filteredVehicles.map((vehicle) => (
+                <VehicleCard
+                  key={vehicle.id}
+                  vehicle={vehicle}
+                  isFavorite={favorites.has(vehicle.id)}
+                  onFavoriteToggle={toggleFavorite}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function CatalogPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="container mx-auto px-4 py-8">
+          <Skeleton className="h-8 w-48 mb-6" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[...Array(6)].map((_, i) => (
+              <Skeleton key={i} className="aspect-[4/3] rounded-xl" />
+            ))}
+          </div>
+        </div>
+      }
+    >
+      <CatalogContent />
+    </Suspense>
+  );
+}

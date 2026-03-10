@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoPremium - Plataforma Web para Concesionario
 
-## Getting Started
+Plataforma web completa para concesionario de autos, orientada a conversión, confianza y experiencia de usuario. Mobile first, login opcional, precio transparente.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS**
+- **Supabase** (auth, database, storage)
+- **Stripe** (pagos de señal)
+- **React Hook Form + Zod**
+- **Radix UI**
+
+## Requisitos
+
+- Node.js 18+
+- npm o pnpm
+
+## Instalación
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Configura las variables en `.env.local`:
+
+- `NEXT_PUBLIC_SUPABASE_URL` - URL del proyecto Supabase
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Clave anónima de Supabase
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Clave pública de Stripe
+- `STRIPE_SECRET_KEY` - Clave secreta de Stripe
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` - Número de WhatsApp (ej: 56912345678)
+
+## Base de datos
+
+1. Crea un proyecto en [Supabase](https://supabase.com)
+2. Ejecuta el esquema en el SQL Editor: `supabase/schema.sql`
+3. (Opcional) Ejecuta los seeds: `supabase/seed.sql`
+
+## Desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Estructura del proyecto
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Rutas App Router
+│   ├── page.tsx           # Home
+│   ├── vehiculos/         # Catálogo y ficha
+│   ├── financiacion/      # Simulador
+│   ├── preaprobacion/     # Flujo crédito
+│   ├── trade-in/          # Valoración usado
+│   ├── agendar-prueba/    # Prueba de manejo
+│   ├── reservar/          # Reserva con señal
+│   ├── contacto/
+│   ├── cuenta/            # Dashboard usuario
+│   ├── admin/             # Panel administrativo
+│   └── api/
+├── components/
+│   ├── ui/                # Componentes base
+│   ├── layout/            # Header, Footer
+│   ├── vehicles/          # VehicleCard, VehicleDetail
+│   ├── financing/         # FinancingSimulator
+│   ├── credit/            # CreditPreapprovalForm
+│   └── contact/           # WhatsAppFloat
+├── lib/
+│   ├── supabase/          # Cliente Supabase
+│   ├── data/              # Datos mock
+│   ├── utils.ts
+│   └── analytics.ts
+└── types/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Funcionalidades
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Home**: Hero, buscador, beneficios, destacados, testimonios, CTAs
+- **Catálogo**: Filtros avanzados, grid/lista, favoritos (local)
+- **Ficha de vehículo**: Galería, especificaciones, simulador financiero, CTAs
+- **Financiación**: Calculadora dinámica, preaprobación por pasos
+- **Trade-in**: Formulario de valoración de usado
+- **Prueba de manejo**: Agenda por sede, fecha y hora
+- **Reserva**: Señal reembolsable (Stripe en producción)
+- **WhatsApp**: Botón flotante contextual
+- **Admin**: Dashboard, inventario, leads, reservas
 
-## Deploy on Vercel
+## Modo desarrollo sin Supabase
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+El proyecto incluye datos mock en `src/lib/data/vehicles.ts`. Puedes ejecutarlo sin configurar Supabase; los formularios simulan el envío.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Integración Stripe
+
+Para reservas con pago real:
+
+1. Crea productos/precios en Stripe para la señal
+2. Implementa el webhook en `src/app/api/stripe/webhook/route.ts`
+3. Crea PaymentIntent al iniciar reserva
+4. Redirige a Stripe Checkout o usa Elements
+
+## Supuestos técnicos
+
+- Moneda: CLP (pesos chilenos)
+- Señal de reserva: 5% del valor
+- Duración reserva: 5 días hábiles
+- Tasa financiera referencial: 12.9% anual
+- Plazos: 24, 36, 48, 60 meses
+
+## Licencia
+
+Privado - Uso del concesionario.
