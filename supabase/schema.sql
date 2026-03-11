@@ -185,7 +185,7 @@ CREATE TABLE reservations (
   name TEXT NOT NULL,
   email TEXT NOT NULL,
   phone TEXT NOT NULL,
-  stripe_payment_intent_id TEXT,
+  wompi_transaction_id TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -193,7 +193,7 @@ CREATE TABLE reservations (
 CREATE TABLE payments (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   reservation_id UUID REFERENCES reservations(id),
-  stripe_payment_intent_id TEXT UNIQUE,
+  wompi_transaction_id TEXT UNIQUE,
   amount DECIMAL(12,2) NOT NULL,
   currency TEXT DEFAULT 'usd',
   status TEXT NOT NULL,

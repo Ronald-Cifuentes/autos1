@@ -8,7 +8,7 @@ Plataforma web completa para concesionario de autos, orientada a conversión, co
 - **TypeScript**
 - **Tailwind CSS**
 - **Supabase** (auth, database, storage)
-- **Stripe** (pagos de señal)
+- **Wompi** (pagos - Colombia: tarjeta, PSE, Nequi)
 - **React Hook Form + Zod**
 - **Radix UI**
 
@@ -28,9 +28,9 @@ Configura las variables en `.env.local`:
 
 - `NEXT_PUBLIC_SUPABASE_URL` - URL del proyecto Supabase
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Clave anónima de Supabase
-- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` - Clave pública de Stripe
-- `STRIPE_SECRET_KEY` - Clave secreta de Stripe
-- `NEXT_PUBLIC_WHATSAPP_NUMBER` - Número de WhatsApp (ej: 56912345678)
+- `NEXT_PUBLIC_WOMPI_PUBLIC_KEY` - Clave pública de Wompi (pub_test_ o pub_prod_)
+- `WOMPI_INTEGRITY_SECRET` - Secreto de integridad para firmar transacciones
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` - Número de WhatsApp (ej: 573049171039)
 
 ## Base de datos
 
@@ -117,7 +117,7 @@ src/
 - **Financiación**: Calculadora dinámica, preaprobación por pasos
 - **Trade-in**: Formulario de valoración de usado
 - **Prueba de manejo**: Agenda por sede, fecha y hora
-- **Reserva**: Señal reembolsable (Stripe en producción)
+- **Reserva**: Señal reembolsable (Wompi en producción)
 - **WhatsApp**: Botón flotante contextual
 - **Admin**: Dashboard, inventario, leads, reservas
 
@@ -125,18 +125,18 @@ src/
 
 El proyecto incluye datos mock en `src/lib/data/vehicles.ts`. Puedes ejecutarlo sin configurar Supabase; los formularios simulan el envío.
 
-## Integración Stripe
+## Integración Wompi
 
-Para reservas con pago real:
+Para pagos reales (carrito, reservas):
 
-1. Crea productos/precios en Stripe para la señal
-2. Implementa el webhook en `src/app/api/stripe/webhook/route.ts`
-3. Crea PaymentIntent al iniciar reserva
-4. Redirige a Stripe Checkout o usa Elements
+1. Regístrate en [Wompi](https://comercios.wompi.co/) y obtén tus llaves
+2. Añade en `.env`: `NEXT_PUBLIC_WOMPI_PUBLIC_KEY`, `WOMPI_INTEGRITY_SECRET`
+3. Configura la URL de eventos en el dashboard: `https://tu-dominio.com/api/wompi/webhook`
+4. Usa llaves `pub_test_` para pruebas y `pub_prod_` para producción
 
 ## Supuestos técnicos
 
-- Moneda: CLP (pesos chilenos)
+- Moneda: COP (pesos colombianos) para Wompi
 - Señal de reserva: 5% del valor
 - Duración reserva: 5 días hábiles
 - Tasa financiera referencial: 12.9% anual

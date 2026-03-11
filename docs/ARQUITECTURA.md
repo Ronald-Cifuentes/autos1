@@ -34,7 +34,7 @@ Plataforma web full-stack para concesionario de autos, construida con Next.js 16
 
 ### 4. Servicios externos
 
-- **Stripe**: Pagos de señal de reserva
+- **Wompi**: Pagos (tarjeta, PSE, Nequi) para carrito y reservas
 - **WhatsApp**: Enlaces contextuales con mensaje predefinido
 
 ## Flujos principales
@@ -61,7 +61,7 @@ Plataforma web full-stack para concesionario de autos, construida con Next.js 16
 
 1. Selección de vehículo
 2. Formulario + condiciones
-3. Pago de señal (Stripe)
+3. Pago de señal (Wompi)
 4. Confirmación
 
 ## Seguridad

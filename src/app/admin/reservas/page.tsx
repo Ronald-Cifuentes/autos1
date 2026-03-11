@@ -7,7 +7,7 @@ export default function AdminReservationsPage() {
       <p className="mt-1 text-slate-600 dark:text-slate-400">Reservas activas y expiradas</p>
       <Card className="mt-8">
         <CardContent className="pt-6">
-          <p className="text-slate-500 dark:text-slate-400">Conecta Supabase y Stripe para gestionar reservas.</p>
+          <p className="text-slate-500 dark:text-slate-400">Conecta Supabase y Wompi para gestionar reservas.</p>
         </CardContent>
       </Card>
     </div>

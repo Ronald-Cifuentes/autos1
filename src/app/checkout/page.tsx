@@ -36,6 +36,8 @@ export default function CheckoutPage() {
           items: items.map((i) => ({ vehicleId: i.vehicle.id, slug: i.vehicle.slug, price: i.vehicle.price })),
           totalAmount,
           userId: user?.id,
+          customerEmail: user?.email,
+          customerName: user?.user_metadata?.full_name,
         }),
       });
       const data = await res.json();
@@ -46,7 +48,7 @@ export default function CheckoutPage() {
       }
     } catch (err) {
       console.error(err);
-      alert('Error al procesar el pago. Configura Stripe en .env o usa "Crear orden de compra" en el carrito.');
+      alert('Error al procesar el pago. Configura Wompi en .env o usa "Crear orden de compra" en el carrito.');
     } finally {
       setIsProcessing(false);
     }
@@ -61,7 +63,7 @@ export default function CheckoutPage() {
       <div className="max-w-xl mx-auto">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-slate-100">Finalizar compra</h1>
         <p className="mt-2 text-slate-600 dark:text-slate-400">
-          Pagarás de forma segura con Stripe
+          Pagarás de forma segura con Wompi
         </p>
 
         <Card className="mt-8">
@@ -86,10 +88,10 @@ export default function CheckoutPage() {
               onClick={handlePay}
               disabled={isProcessing}
             >
-              {isProcessing ? 'Procesando...' : 'Pagar con Stripe'}
+              {isProcessing ? 'Procesando...' : 'Pagar con Wompi'}
             </Button>
             <p className="mt-4 text-xs text-slate-500 dark:text-slate-400 text-center">
-              Serás redirigido a Stripe para completar el pago de forma segura.
+              Serás redirigido a Wompi para completar el pago de forma segura.
             </p>
           </CardContent>
         </Card>

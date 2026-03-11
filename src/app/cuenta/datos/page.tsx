@@ -39,7 +39,7 @@ export default function MyDataPage() {
       }
     };
     loadProfile();
-    // Payment methods: en producción se obtendrían de Stripe API (Customer Payment Methods)
+    // Payment methods: Wompi no almacena tarjetas; cada pago es independiente
     // Por ahora mostramos placeholder
     setPaymentMethods([]);
   }, [user, router]);
@@ -104,7 +104,7 @@ export default function MyDataPage() {
                 <Shield className="h-10 w-10 mx-auto text-slate-300 dark:text-slate-600" />
                 <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No tienes tarjetas guardadas</p>
                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                  Al realizar tu primera compra podrás guardar tu tarjeta de forma segura con Stripe.
+                  Los pagos se procesan de forma segura con Wompi (tarjeta, PSE, Nequi).
                 </p>
               </div>
             ) : (

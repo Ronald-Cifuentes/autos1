@@ -41,7 +41,7 @@ export default function ReservePage() {
 
   const onSubmit = form.handleSubmit(async () => {
     trackEvent('reservation_started', { vehicle_id: vehicle?.id });
-    // En producción: crear PaymentIntent en Stripe, redirigir a checkout
+    // En producción: crear sesión Wompi para la señal, redirigir a checkout
     await new Promise((r) => setTimeout(r, 1500));
     trackEvent('reservation_paid', { vehicle_id: vehicle?.id });
     setIsSubmitted(true);

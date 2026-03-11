@@ -47,7 +47,6 @@ function CartContent() {
   };
 
   const handleCheckout = () => {
-    // TODO: Integrar con Stripe - crear PaymentIntent, redirigir a checkout
     router.push('/checkout');
   };
 
@@ -113,7 +112,7 @@ function CartContent() {
                   {t('cart.checkout')}
                 </Button>
                 <p className="text-sm text-slate-500 dark:text-slate-400 text-center">
-                  Pagarás con Stripe usando tus medios de pago guardados o una tarjeta nueva.
+                  Pagarás con Wompi usando tarjeta, PSE, Nequi u otros métodos disponibles.
                 </p>
               </div>
             ) : (
